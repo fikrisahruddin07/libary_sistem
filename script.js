@@ -1,7 +1,11 @@
 function goToSection(sectionId) {
-    document.getElementById(sectionId).scrollIntoView({
-        behavior: "smooth"
-    });
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+        section.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
 }
 
 function showMessage(message) {
@@ -9,20 +13,23 @@ function showMessage(message) {
 }
 
 function toggleMenu() {
-    document.querySelector(".nav-links").classList.toggle("show");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (navLinks) {
+        navLinks.classList.toggle("show");
+    }
 }
 
-document.getElementById("contactForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    alert("Mesej berjaya dihantar!");
-})
-
-
-function goPage(page){
+function goPage(page) {
     window.location.href = page;
 }
 
-document.getElementById("contactForm")?.addEventListener("submit", function(e){
-    e.preventDefault();
-    alert("Mesej berjaya dihantar!");
-});
+// Contact form submit
+const form = document.getElementById("contactForm");
+
+if (form) {
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("Mesej berjaya dihantar!");
+    });
+}
